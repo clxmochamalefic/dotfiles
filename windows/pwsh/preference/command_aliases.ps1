@@ -1,4 +1,6 @@
 
+Set-Alias -Name e -Value nvim
+
 function nq()
 {
   nvim-qt ~ 
