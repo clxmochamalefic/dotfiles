@@ -121,6 +121,9 @@ end
 function M.CallBuiltinResume(opts)
   opts = opts or {}
   M.GetBuiltin().resume(opts)
+  vim.schedule(function()
+    vim.cmd("stopinsert")
+  end)
 end
 
 return M

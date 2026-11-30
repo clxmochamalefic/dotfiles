@@ -49,6 +49,10 @@ local function get_mappings(actions)
       ["<C-b>"] = paste_search_to_prompt,
     },
     n = {
+      -- page scroll
+      ["<C-f>"] = actions.results_scrolling_down,
+      ["<C-b>"] = actions.results_scrolling_up,
+
       ["p"] = paste_reg_to_prompt,
       ["P"] = paste_search_to_prompt,
 
@@ -217,7 +221,7 @@ return {
           "%-lock%.json$",
         },
         vimgrep_arguments = {
-          -- ripggrepコマンドのオプション
+          -- ripgrepコマンドのオプション
           -- NOTE: `-uu`(ignore 無視 + 隠しファイル)は vendor / node_modules
           --       まで全走査して極端に遅くなるので使わない
           "rg",
