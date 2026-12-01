@@ -8,9 +8,17 @@ local wndutil = require("utils.window")
 local M = {}
 
 local excluded_filetypes = {
+  -- neovim ui2 (vim._core.ui2)
+  "pager",
+  "dialog",
+  "msg",
+  "cmd",
+  -- other plugins
   --"",
   --"NvimTree",
   "NeogitCommitMessage",
+  --"gitcommit",      -- NeogitCommitMessage
+  --"NeogitDiffView", -- Neogit commit view below
   --"toggleterm",
   "gitrebase",
   "notify",
@@ -22,7 +30,6 @@ local excluded_buftypes = {
   "NeogitCommitMessage",
   --"toggleterm",
   "gitrebase",
-  "nofile",
   "notify",
   --"noice",
 }
