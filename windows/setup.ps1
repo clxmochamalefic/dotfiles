@@ -34,6 +34,10 @@ $wslgconfigPath = "$Home\.wslgconfig"
 #   wsl g の設定のバックアップファイルパス
 $wslgconfigOldPath = "$Home\.wslgconfig.${now}.old"
 
+#   powershellの環境変数などを配置するファイル
+#           (git非管理/Microsoft.PowerShell_profile.ps1を汚したくないので作成)
+$pwshrcPath = "${HOME}/.pwshrc.ps1"
+
 
 $currentEnvStartup = [Environment]::GetEnvironmentVariable('Startup', 'USER')
 $currentEnvDotfiles = [Environment]::GetEnvironmentVariable('DOTFILES', 'USER')
@@ -53,8 +57,9 @@ Write-Output ""
 Write-Output "  1. your current ALL profile is move to backup, but current is overwrite"
 Write-Output "     現在の全てのプロファイルはバックアップされますが"
 Write-Output "     その後現在のファイルはすべて上書きされます"
-Write-Output "     1. pwsh default profile"
-Write-Output "     2. wslconfigs (~/.wslconfig, ~/.wslgconfig)"
+Write-Output "     1. pwsh default profile      : ~/Documents/Microsoft.PowerShell_profile.ps1"
+Write-Output "     2. pwsh rc(run-command) file : ~/.pwshrc.ps1"
+Write-Output "     3. wslconfigs                : ~/.wslconfig, ~/.wslgconfig"
 Write-Output ""
 Write-Output "  2. your current below ENV-VARs are overwrite, there is not backup"
 Write-Output "     下記のいくつかの環境変数の内容が上書きされます"
@@ -92,21 +97,47 @@ if ([System.IO.Directory]::Exists($profilePath) -eq $false)
   Write-Output '    MAKE profile path'
   New-Item -Path $profilePath -ItemType Directory
 }
-#Get-Content "${PSScriptRoot}\preference\common_profile.ps1" > "${profilePath}Microsoft.PowerShell_profile.ps1"
 
-# pwshのデフォルトプロファイルがすでに存在する場合はバックアップを作成する
-if ([System.IO.Directory]::Exists($pwshDefaultProfileFilePath) -eq $true)
+# pwsh のデフォルトプロファイル がすでに存在する場合はバックアップを作成する
+if (Test-Path $pwshDefaultProfileFilePath)
 {
+  $oldPath = "${pwshDefaultProfileFilePath}.${now}.old"
   Write-Output "    CREATE backup"
-  Write-Output "      RENAME Microsoft.PowerShell_profile.ps1 => Microsoft.PowerShell_profile.ps1.${now}.old"
-  Copy-Item $pwshDefaultProfileFilePath "${pwshDefaultProfileFilePath}.${now}.old"
+  Write-Output "      RENAME $pwshDefaultProfileFilePath => $oldPath"
+  Rename-Item $pwshDefaultProfileFilePath $oldPath
 }
-if ([System.IO.Directory]::Exists($pwshPreferencePath) -eq $true)
+# ~/.pwshrc.ps1 がすでに存在する場合はバックアップを作成する
+if (Test-Path $pwshrcPath)
+{
+  $oldPath = "${pwshrcPath}.${now}.old"
+  Write-Output "    CREATE backup"
+  Write-Output "      RENAME $pwshrcPath => $oldPath"
+  Rename-Item $pwshrcPath $oldPath
+}
+
+if (Test-Path $pwshPreferencePath)
 {
   Write-Output "    WRITE preference to: ${pwshPreferencePath}"
+
   # このリポジトリに存在するcommon_profile.ps1を参照する記述に置き換える
-  Write-Output ". ${pwshPreferencePath}\common_profile.ps1" > "${pwshDefaultProfileFilePath}"
-} else
+  Set-Content -Path $pwshDefaultProfileFilePath -Value ". ${pwshPreferencePath}\common_profile.ps1"
+  Add-Content -Path $pwshDefaultProfileFilePath -Value ""
+  Add-Content -Path $pwshDefaultProfileFilePath -Value "# read personal environment"
+  Add-Content -Path $pwshDefaultProfileFilePath -Value ". $pwshrcPath"
+
+  # 環境変数を書き込むためのプロファイルを作成する
+  Set-Content -Path $pwshrcPath -Value "#!/usr/bin/env pwsh"
+  Add-Content -Path $pwshrcPath -Value "# THIS IS .PWSHRC"
+  Add-Content -Path $pwshrcPath -Value ""
+  Add-Content -Path $pwshrcPath -Value '# e.g. $rcenvs = @("~/.local/bin", "~/bin", ...)'
+  Add-Content -Path $pwshrcPath -Value '$rcenvs = @('
+  Add-Content -Path $pwshrcPath -Value ')'
+  Add-Content -Path $pwshrcPath -Value ''
+  Add-Content -Path $pwshrcPath -Value '# make PATH string for pwsh profile'
+  Add-Content -Path $pwshrcPath -Value '$rcenvstr = $rcenvs -join ";"'
+  Add-Content -Path $pwshrcPath -Value '$env:PATH = "$rcenvstr;$env:PATH"'
+}
+else
 {
   Write-Output "    preference path not found: ${pwshPreferencePath}"
 }
@@ -116,7 +147,7 @@ Write-Output ""
 Write-Output '  COPY .wslconfig'
 
 Write-Output "    RENAME .wslconfig => .wslconfig.${now}.old"
-if ([System.IO.Directory]::Exists($wslconfigPath) -eq $true)
+if (Test-Path $wslconfigPath)
 {
   Write-Output '    RENAME current old config to .old'
   Copy-Item $wslconfigPath $wslconfigOldPath
@@ -124,7 +155,7 @@ if ([System.IO.Directory]::Exists($wslconfigPath) -eq $true)
 Get-Content "${windowsPreferencePath}\.wslconfig" > $wslconfigPath
 
 Write-Output "    RENAME .wslgconfig => .wslgconfig.${now}.old"
-if ([System.IO.Directory]::Exists($wslgconfigPath) -eq $true)
+if (Test-Path $wslgconfigPath)
 {
   Write-Output '    RENAME current old config to .old'
   Copy-Item $wslgconfigPath $wslgconfigOldPath
