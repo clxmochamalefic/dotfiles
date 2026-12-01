@@ -39,6 +39,7 @@ ft.tabstop = function()
     group = augroup,
     pattern = {
       "blade",
+      "gitcommit",  -- for Neogit
     },
     callback = function ()
       -- do something
