@@ -196,6 +196,12 @@ return {
             "--exclude", "framework",
             "--exclude", "build",
             "--exclude", "dist",
+            "--exclude", ".dll",
+            "--exclude", ".lib",
+            "--exclude", ".so",
+            "--exclude", ".exe",
+            "--exclude", ".o",
+            "--exclude", ".a",
           },
         },
         live_grep = {
@@ -219,6 +225,12 @@ return {
           "node_modules[/\\]",
           "vendor[/\\]",
           "%-lock%.json$",
+          "%.dll$",
+          "%.lib$",
+          "%.so$",
+          "%.exe$",
+          "%.o$",
+          "%.a$",
         },
         vimgrep_arguments = {
           -- ripgrepコマンドのオプション
@@ -238,6 +250,8 @@ return {
           "--glob=!framework/",
           "--glob=!build/",
           "--glob=!dist/",
+          "--glob=!bin/",
+          "--glob=!out/",
         },
       },
       extensions = {
