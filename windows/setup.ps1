@@ -136,6 +136,14 @@ if (Test-Path $pwshPreferencePath)
   Add-Content -Path $pwshrcPath -Value '# make PATH string for pwsh profile'
   Add-Content -Path $pwshrcPath -Value '$rcenvstr = $rcenvs -join ";"'
   Add-Content -Path $pwshrcPath -Value '$env:PATH = "$rcenvstr;$env:PATH"'
+
+  if (gcm mise -ErrorAction SilentlyContinue)
+  {
+    # `mise-en-place` がインストールされている場合は `mise activate` を追記する
+    Add-Content -Path $pwshrcPath -Value ''
+    Add-Content -Path $pwshrcPath -Value '# mise activate / use mise installed runtime into lsp'
+    Add-Content -Path $pwshrcPath -Value '(&mise activate pwsh) | Out-String | Invoke-Expression'
+  }
 }
 else
 {
