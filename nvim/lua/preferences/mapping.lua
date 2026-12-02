@@ -57,10 +57,10 @@ mapping.setup = function()
   -- input (key_mapping)
   keymap.set("n", ";", ":", { noremap = true, silent = true })
 
-  keymap.set("n", "gj", "<C-w>j", { noremap = true, silent = true })
-  keymap.set("n", "gk", "<C-w>k", { noremap = true, silent = true })
-  keymap.set("n", "gh", "<C-w>h", { noremap = true, silent = true })
-  keymap.set("n", "gl", "<C-w>l", { noremap = true, silent = true })
+  keymap.set("n", "tj", "<C-w>j", { noremap = true, silent = true })
+  keymap.set("n", "tk", "<C-w>k", { noremap = true, silent = true })
+  keymap.set("n", "th", "<C-w>h", { noremap = true, silent = true })
+  keymap.set("n", "tl", "<C-w>l", { noremap = true, silent = true })
 
   -- tag jump
   keymap.set("n", "<C-j>", "<C-]>", { noremap = true, silent = true })
