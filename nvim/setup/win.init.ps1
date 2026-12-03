@@ -84,24 +84,36 @@ Set-Content -Path ~/AppData/Local/nvim/ginit.lua -Value "vim.cmd([[luafile ${pre
 [System.Environment]::SetEnvironmentVariable("LUA_PATH",        $luaPathStr, "User")
 [System.Environment]::SetEnvironmentVariable("LUA_EXE_PATH",    $luaPathStr, "User")
 
-Write-Output "install depends:"
 Write-Output ""
+Write-Output "install depends:"
 
-Write-Output 'python: neovim plugin'
+Write-Output '- python: neovim plugin'
 python3 -m pip install neovim
 
 
-Write-Output "node: neovim"
-volta install node
+Write-Output "- node: neovim"
 npm install -g neovim
 
+# =========================
+# boot_denops.vbs setup
+# =========================
 Write-Output "set boot_denops.vbs to run at startup"
 
+$targetPath = "~/.config/nvim/boot_denops.bat"
+if (Test-Path $targetPath) {
 
-$startupPath = "$HOME\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\boot_denops.vbs"
+    Write-Output    "    DELETE: boot_denops.bat ($targetPath) already exists, removing it."
+  Remove-Item $targetPath
+}
 
-Set-Content -Path $startupPath  -Value 'Set ws = CreateObject("Wscript.Shell")' -Encoding UTF8
-Add-Content -Path $startupPath  -Value "ws.run ""cmd /c $HOME\.config\nvim\boot_denops.bat"", vbhide" -Encoding UTF8
+Write-Output        "      COPY: boot_denops.bat"
+$srcBatPath = Join-Path $PSScriptRoot "dependencies" "boot_denops.bat"
+Copy-Item -Path $srcBatPath -Destination $targetPath
+
+Write-Output    "       RUN: create_startup.win.init.ps1"
+$createStartupPath = Join-Path $PSScriptRoot "create_startup.win.init.ps1"
+
+Start-Process pwsh -ArgumentList "-NoProfile -Command  $createStartupPath -NoNewWindow"
 
 Write-Output "finished and all correct"
 
