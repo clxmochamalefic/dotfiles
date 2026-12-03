@@ -6,6 +6,9 @@
 local myutils = require("utils")
 local mymason = require("plugins.rc.lsp.mason")
 
+local rmark = require("plugins.rc.config.root_markers")
+
+
 local border = "rounded"
 
 local icons = {
@@ -14,18 +17,18 @@ local icons = {
   package_pending = "⟳",
 }
 
-function call_my_mason()
+local function call_my_mason()
   require("plugins.rc.lsp.mason")
 end
 
-function openDiagnostics()
+local function openDiagnostics()
   vim.diagnostic.open_float(nil, {
     focus = false,
     border = border,
   })
 end
 
-function openHover()
+local function openHover()
   vim.lsp.buf.hover({
     focus = false,
     border = border,
@@ -157,6 +160,10 @@ return {
       -- TODO: 👇 ここ外だししたいが、 `lspconfig.util.root_pattern` に依存しているので考えるのがめんどい
       local util = require 'lspconfig.util'
       local server_preferences = {
+        -- 全サーバー共通のフォールバック
+        ['*'] = {
+          root_markers = rmark.individual["*"],
+        },
         --["astro"] = {},
         ["cssls"] = {},
         ["css_variables"] = {},
@@ -186,7 +193,7 @@ return {
         --},
         ["csharp_ls"] = {
           cmd = { 'csharp-ls' },
-          root_markers = { '.csproj', '.sln', '.git' },
+          root_markers = rmark.individual["csharp_ls"],
           filetypes = { 'cs' },
           settings = {
             init_options = {
@@ -199,7 +206,7 @@ return {
         ["html"] = {},
         ["intelephense"] = {
           filetypes = { "php" },
-          root_markers = { "artisan", "composer.json" },
+          root_markers = rmark.individual["intelephense"],
           init_options = {
             licenceKey = vim.fn.expand('~/.config/nvim/license.intelephense.txt'),
           },
@@ -212,10 +219,7 @@ return {
         ["lua_ls"] = {
           cmd = { 'lua-language-server' },
           filetypes = { 'lua' },
-          root_markers = {
-            { '.luarc.json', '.luarc.jsonc' },
-            '.git',
-          },
+          root_markers = rmark.individual["lua_ls"],
           settings = {
             Lua = {
               hint = { enable = true, },
@@ -273,7 +277,7 @@ return {
             'typescript',
             'typescriptreact',
           },
-          root_markers = { 'tsconfig.json', 'jsconfig.json', 'package.json', '.git' },
+          root_markers = rmark.individual["ts_ls"],
           init_options = {
             tsserver = {
               -- workspace に typescript が無いプロジェクト用のフォールバック。
