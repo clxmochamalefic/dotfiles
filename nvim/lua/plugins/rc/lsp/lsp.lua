@@ -6,7 +6,7 @@
 local myutils = require("utils")
 local mymason = require("plugins.rc.lsp.mason")
 
-local rmark = require("plugins.rc.config.root_markers")
+local rmark = require("plugins.rc.config.root_markers.models")
 
 
 local border = "rounded"

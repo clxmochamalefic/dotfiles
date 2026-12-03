@@ -2,6 +2,8 @@
 -- TELESCOPE UTILS
 -- ---------------------------------------------------------------------------
 
+local rmark = require("plugins.rc.config.root_markers")
+
 local myutils = require("utils")
 
 local M = {
@@ -50,6 +52,7 @@ function M.GetDefaultOpts()
   }
 end
 
+
 --
 -- telescope.nvim ビルトインの `find_files` をコールする
 --
@@ -57,6 +60,11 @@ end
 --
 function M.CallBuiltinFindFiles(opts)
   opts = opts or M.GetDefaultOpts()
+
+  -- get project root dir / プロジェクトルートを取得する
+  local root_markers = rmark:get_root_markers_or_default()
+  opts.cwd = root_markers
+
   M.GetBuiltin().find_files(opts)
 end
 --
@@ -66,6 +74,11 @@ end
 --
 function M.CallBuiltinLiveGrep(opts)
   opts = opts or M.GetDefaultOpts()
+
+  -- get project root dir / プロジェクトルートを取得する
+  local root_markers = rmark:get_root_markers_or_default()
+  opts.cwd = root_markers
+
   M.GetBuiltin().live_grep(opts)
 end
 --
