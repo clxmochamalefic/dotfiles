@@ -52,8 +52,7 @@ return {
       "mason-org/mason-lspconfig.nvim",
       "vim-denops/denops.vim",
       "nvim-lua/plenary.nvim",
-      "rcarriga/nvim-notify",
-      "mfussenegger/nvim-dap",
+      --"mfussenegger/nvim-dap",
     },
     lazy = true,
     --lazy = false,
@@ -88,7 +87,7 @@ return {
         config = config or {}
         config.focus_id = ctx.method
         if not (result and result.contents) then
-          -- vim.notify("No information available: result")
+          vim.notify("[textDocument/hover] No information available: result")
           return
         end
         -- myutils.io.echo_table("result.contents", result.contents)

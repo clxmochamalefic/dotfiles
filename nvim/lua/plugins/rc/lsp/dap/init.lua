@@ -40,14 +40,24 @@ local cmd_bp_with_cond = '<Cmd>lua require("dap").set_breakpoint(nil, nil, vim.f
 local cmd_bp_with_log_point_mess =
 '<Cmd>lua require("dap").set_breakpoint(nil, nil, vim.fn.input("Log point message: "))<CR>'
 
+local nvim_dap_virtual_text = {
+  -- virtual text for variable current value on debugger
+  lazy = true,
+  "theHamsta/nvim-dap-virtual-text",
+  dependencies = {
+    "mfussenegger/nvim-dap",
+    "nvim-treesitter/nvim-treesitter",
+  },
+  config = function() end,
+}
+
 return {
   {
     lazy = true,
     "mfussenegger/nvim-dap",
     dependencies = {
       "jay-babu/mason-nvim-dap.nvim",
-      "rcarriga/nvim-dap-ui",            -- UI for nvim-dap
-      "theHamsta/nvim-dap-virtual-text", -- Variable values as virtual text
+      nvim_dap_virtual_text, -- Variable values as virtual text
     },
     --event = { "LspAttach" },
     keys = {
@@ -96,16 +106,6 @@ return {
         "<leader>dl",
         '<Cmd>lua require("dap").run_last()<CR>',
         { mode = "n", silent = true, desc = "dap: breakpoint with log point message" },
-      },
-      {
-        "<leader>d",
-        '<Cmd>lua require("dapui").toggle()<CR>',
-        { mode = "n", silent = true, desc = "dap: toggle ui window" }
-      },
-      {
-        "<leader>.",
-        '<Cmd>lua require("dapui").eval()<CR>',
-        { mode = "n", silent = true, desc = "dap: eval on ui window" }
       },
     },
     cmd = {
@@ -156,16 +156,15 @@ return {
       "mfussenegger/nvim-dap",
       "rcarriga/nvim-dap-ui", -- UI for nvim-dap
     },
-    config = function()
-      require("neodev").setup({
-        library = {
-          plugins = {
-            "nvim-dap-ui",
-          },
-          types = true,
+    opts = {
+      library = {
+        plugins = {
+          "nvim-dap-ui",
         },
-      })
-    end,
+        types = true,
+      },
+    },
+    config = true,
   },
   {
     lazy = true,
@@ -177,6 +176,18 @@ return {
     dependencies = {
       "mfussenegger/nvim-dap",
       "nvim-neotest/nvim-nio",
+    },
+    keys = {
+      {
+        "<leader>d",
+        '<Cmd>lua require("dapui").toggle()<CR>',
+        { mode = "n", silent = true, desc = "dap: toggle ui window" }
+      },
+      {
+        "<leader>.",
+        '<Cmd>lua require("dapui").eval()<CR>',
+        { mode = "n", silent = true, desc = "dap: eval on ui window" }
+      },
     },
     opts = {
       icons = { expanded = "", collapsed = "" },
@@ -201,19 +212,7 @@ return {
         },
       },
     },
-    config = function(_, opts)
-      require("dapui").setup(opts)
-    end,
-  },
-  {
-    -- virtual text for variable current value on debugger
-    lazy = true,
-    "theHamsta/nvim-dap-virtual-text",
-    dependencies = {
-      "mfussenegger/nvim-dap",
-      "nvim-treesitter/nvim-treesitter",
-    },
-    config = function() end,
+    config = true,
   },
   {
     lazy = true,

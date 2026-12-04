@@ -2,13 +2,21 @@
 -- AI PLUGINS
 -- ---------------------------------------------------------------------------
 
+local want_use = {
+  claude = false,
+  codex = true,
+}
+
 return {
   {
     lazy = true,
     "github/copilot.vim",
     event = {
-      "VeryLazy",
+      --"VeryLazy",
       "InsertEnter",
+      "TermEnter",
+      "CmdwinEnter",
+      "CmdlineEnter",
     },
     config = function()
       local keymap_opt = {
@@ -27,9 +35,17 @@ return {
   {
     lazy = true,
     "CopilotC-Nvim/CopilotChat.nvim",
-    event = {
-      "VeryLazy",
-      "FileReadPost",
+    cmd = {
+      "CopilotChat",
+      "CopilotChatOpen",
+      "CopilotChatClose",
+      "CopilotChatToggle",
+      "CopilotChatStop",
+      "CopilotChatReset",
+      "CopilotChatSave",
+      "CopilotChatLoad",
+      "CopilotChatPrompts",
+      "CopilotChatModels",
     },
     build = "make tiktoken",
     dependencies = {
@@ -45,6 +61,7 @@ return {
     "coder/claudecode.nvim",
     dependencies = { "folke/snacks.nvim" },
     lazy = true,
+    cond = want_use.claude,
     config = true,
     -- `cmd` lets lazy.nvim create command stubs that load the plugin on first use,
     -- so `:ClaudeCode` and friends work on a fresh start. Without it, a keys-only
@@ -86,4 +103,36 @@ return {
       { "<leader>ad", "<cmd>ClaudeCodeDiffDeny<cr>", desc = "Deny diff" },
     },
   },
+  {
+    lazy = true,
+    "nwiizo/codex.nvim",
+    cond = want_use.codex,
+    cmd = {
+      "Codex",
+      "CodexOpen",
+      "CodexFocus",
+      "CodexResume",
+      "CodexContinue",
+      "CodexFork",
+      "CodexReview",
+      "CodexImage",
+      "CodexPrompt",
+      "CodexAsk",
+      "CodexAskVisual",
+      "CodexFollowUp",
+      "CodexEdit",
+      "CodexSend",
+      "CodexSendVisual",
+      "CodexAddVisual",
+      "CodexAdd",
+      "CodexTreeAdd",
+      "CodexDiff",
+      "CodexInterrupt",
+      "CodexStatus",
+      "CodexStop",
+      "CodexHealth",
+    },
+    opts = {},
+    config = true,
+  }
 }

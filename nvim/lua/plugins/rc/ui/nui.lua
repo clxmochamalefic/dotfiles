@@ -92,16 +92,4 @@ return {
       -- vim.api.nvim_set_keymap('n', ':', '<cmd>FineCmdline<CR>', { noremap = true })
     end,
   },
-  {
-    lazy = true,
-    'rcarriga/nvim-notify',
-    event = { 'BufEnter' },
-    dependencies = {
-      'nvim-telescope/telescope.nvim',
-    },
-    init = function()
-      vim.notify = require("notify")
-      vim.notify.setup({ background_colour = "#000000", })
-    end
-  },
 }

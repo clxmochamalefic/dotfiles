@@ -2,11 +2,19 @@
 local colours = require("plugins.rc.ui.statusline.config.colour")
 local sl_util = require("plugins.rc.ui.statusline.util")
 
+local nvim_web_devicons = {
+  lazy = true,
+  "nvim-tree/nvim-web-devicons",
+  event = {
+    "VeryLazy",
+  },
+}
+
 return {
   {
     "nvim-lualine/lualine.nvim",
     dependencies = {
-      "nvim-tree/nvim-web-devicons",
+      nvim_web_devicons,
     },
     lazy = false,
     --event = {
@@ -16,13 +24,15 @@ return {
     config = function(_, opts)
       --opt.laststatus = 3
       local ll = require("lualine")
+      -- WANT:  optsの中で `extensions` を呼んでいるが、これが非常に重く、
+      --        0.2秒くらいかかっているので改善すること
       ll.setup(opts)
     end,
   },
   {
     "arkav/lualine-lsp-progress",
     dependencies = {
-      "nvim-tree/nvim-web-devicons",
+      nvim_web_devicons,
     },
     cond = true,
     lazy = true,
