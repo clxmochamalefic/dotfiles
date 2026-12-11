@@ -29,5 +29,26 @@ function M.get_project_root_current_buf()
   return M.get_parent(fn.finddir('.git', base .. ";"))
 end
 
+function M.replace_path_separator(path, sep)
+  local new_sep = sep or "/"
+  return string.gsub(path, "[/\\]", new_sep)
+end
+
+function M.fileName()
+  return M.replace_path_separator(vim.fn.expand('%'))
+end
+function M.fileNameWithoutExt()
+  return M.replace_path_separator(vim.fn.expand('%:r'))
+end
+function M.fileExt()
+  return M.replace_path_separator(vim.fn.expand('%:e'))
+end
+function M.filePath()
+  return M.replace_path_separator(vim.fn.expand('%:p'))
+end
+function M.dirPath()
+  return M.replace_path_separator(vim.fn.expand('%:p:h'))
+end
+
 return M
 

@@ -7,6 +7,8 @@ local M = {}
 local utils = require("utils")
 local colour_util = require("utils.colour")
 
+local treesitter_setup = require("preferences.treesitter").setup
+
 local g = vim.g
 local o = vim.o
 local fn = vim.fn
@@ -248,6 +250,12 @@ local function config_term()
   --  })
 end
 
+--- CONFIG: OTHER
+local function config_other()
+  -- treesitter
+  treesitter_setup()
+end
+
 M.setup = function()
   config_vim()
   config_draw()
@@ -256,6 +264,7 @@ M.setup = function()
   config_io()
   config_sound()
   config_term()
+  config_other()
 end
 
 return M

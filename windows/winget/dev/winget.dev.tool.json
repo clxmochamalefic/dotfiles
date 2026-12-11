@@ -21,6 +21,9 @@
         },
         {
           "PackageIdentifier": "MSYS2.MSYS2"
+        },
+        {
+          "PackageIdentifier": "Obsidian.Obsidian"
         }
       ],
       "SourceDetails": {

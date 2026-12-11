@@ -22,10 +22,18 @@ return {
       "zhaozg/vim-diagram",
       "aklt/plantuml-syntax",
     },
-    cmd = { "MarkdownPreview" },
+    cmd = {
+      "MarkdownPreview",
+      "MarkdownPreviewStop",
+      "MarkdownPreviewToggle",
+      "Mdpt",
+    },
     build = "cd app && yarn install",
     config = function()
       g.mkdp_filetypes = { "markdown" }
+      vim.api.nvim_create_user_command("Mdp", "MarkdownPreview",        { desc = "alias: MarkdownPreview" })
+      vim.api.nvim_create_user_command("Mdps", "MarkdownPreviewStop",   { desc = "alias: MarkdownPreviewStop" })
+      vim.api.nvim_create_user_command("Mdpt", "MarkdownPreviewToggle", { desc = "alias: MarkdownPreviewToggle" })
     end,
     ft = { 'markdown', 'pandoc.markdown', 'rmd', 'md' },
   },

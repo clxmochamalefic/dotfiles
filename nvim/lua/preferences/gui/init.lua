@@ -31,9 +31,11 @@ local function adjust_font_size(amount)
   vim.cmd("set guifont=" .. M.c.font.currentFont .. ":h" .. M.c.font.fontsize)
 end
 local function increment_font_size()
+  vim.print("gui: increse font size")
   adjust_font_size(1)
 end
 local function decrement_font_size()
+  vim.print("gui: decrese font size")
   adjust_font_size(-1)
 end
 
@@ -62,6 +64,7 @@ function M:map()
 end
 
 function M:setup()
+  vim.print("gui.setup(): === BEGIN ===")
   -- Neovim GTK --
   if vim.g.GtkGuiLoaded == 1 then
     --  vim.rpcnotify(1, "Gui", "Option", "Cmdline", 0)
@@ -70,6 +73,12 @@ function M:setup()
     --  vim.rpcnotify(1, "Gui", "Option", "SetCursorBlink", 0)
     --  vim.rpcnotify(1, "Gui", "Font", "JetBrainsMono 10")
     --  vim.rpcnotify(1, "Gui", "Linespace", "2")
+  end
+  if vim.fn.has('gui_running') == 1 then
+    vim.print("gui.setup(): GUI is running")
+    M:map()
+  else
+    vim.print("gui.setup(): NO GUI")
   end
   M:font()
   M:map()

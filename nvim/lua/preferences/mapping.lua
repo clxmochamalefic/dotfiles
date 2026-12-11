@@ -1,3 +1,9 @@
+-- ---------------------------------------------------------------------------
+--  MAPPING PREFERENCES
+-- ---------------------------------------------------------------------------
+
+local treesitter_keymap = require("preferences.treesitter").keymap
+
 local mapping = {}
 
 local fn = vim.fn
@@ -44,12 +50,6 @@ local function paste_from_search_register()
     len = len - 2
   end
   vim.api.nvim_put({text}, 'c', true, true)
-end
-
-
-mapping.fold = function()
-  keymap.set("n", "H", "<cmd>foldclose<cr>", { noremap = true, silent = true })
-  keymap.set("n", "L", "<cmd>foldopen<cr>", { noremap = true, silent = true })
 end
 
 mapping.setup = function()
@@ -100,14 +100,36 @@ mapping.setup = function()
   -- keymap.set("i", "<expr>;;", function() return isEndSemicolon() and "<C-O>$;<CR>" or "<C-O>$<CR>" end, { noremap = true, silent = true })
 
   --  XML / HTML の閉じタグ自動入力
+  local target_events = {
+    "BufRead",
+  }
   local augroup = api.nvim_create_augroup("MyXML", { clear = true })
-  api.nvim_create_autocmd("FileType", {
+  vim.api.nvim_create_autocmd(target_events, {
     group = augroup,
     pattern = {
-      "xml",
-      "html",
-      "phtml",
-      "blade",
+      -- xml
+      "*.xml",
+      --    ASP.NET
+      "*.resx",
+      --    WPF, UWP, WinUI3
+      "*.xaml",
+      --    VisualStudio
+      --        c# project
+      "*.csproj",
+      --        VisualC++ project
+      "*.vcproj",
+      --    XBRL
+      "*.xbrl",
+
+      -- html
+      "*.html",
+      -- html template
+      "*.phtml",
+      "*.blade.php",
+      "*.ts",
+      "*.tsx",
+      "*.js",
+      "*.jsx",
     },
     callback = function()
       -- do something
@@ -132,7 +154,7 @@ mapping.setup = function()
   -- inoremap {<Enter> {}<Left><CR><BS><ESC><S-o>
   -- inoremap [<Enter> []<Left><CR><BS><ESC><S-o>
   -- inoremap (<Enter> ()<Left><CR><BS><ESC><S-o>
-  mapping.fold()
+  treesitter_keymap()
 end
 
 return mapping

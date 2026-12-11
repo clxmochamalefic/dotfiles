@@ -6,7 +6,7 @@
 local myutils = require("utils")
 local mymason = require("plugins.rc.lsp.mason")
 
-local rmark = require("plugins.rc.config.root_markers.models")
+local rm_models = require("const.root_markers.models")
 
 
 local border = "rounded"
@@ -154,14 +154,14 @@ return {
         lineFoldingOnly = true,
       }
 
-      local lspconfig = require("lspconfig")
+      --local lspconfig = require("lspconfig")
 
       -- TODO: 👇 ここ外だししたいが、 `lspconfig.util.root_pattern` に依存しているので考えるのがめんどい
-      local util = require 'lspconfig.util'
+      --local util = require 'lspconfig.util'
       local server_preferences = {
         -- 全サーバー共通のフォールバック
         ['*'] = {
-          root_markers = rmark.individual["*"],
+          root_markers = rm_models.individual["*"],
         },
         --["astro"] = {},
         ["cssls"] = {},
@@ -192,7 +192,7 @@ return {
         --},
         ["csharp_ls"] = {
           cmd = { 'csharp-ls' },
-          root_markers = rmark.individual["csharp_ls"],
+          root_markers = rm_models.individual["csharp_ls"],
           filetypes = { 'cs' },
           settings = {
             init_options = {
@@ -205,7 +205,7 @@ return {
         ["html"] = {},
         ["intelephense"] = {
           filetypes = { "php" },
-          root_markers = rmark.individual["intelephense"],
+          root_markers = rm_models.individual["intelephense"],
           init_options = {
             licenceKey = vim.fn.expand('~/.config/nvim/license.intelephense.txt'),
           },
@@ -218,7 +218,7 @@ return {
         ["lua_ls"] = {
           cmd = { 'lua-language-server' },
           filetypes = { 'lua' },
-          root_markers = rmark.individual["lua_ls"],
+          root_markers = rm_models.individual["lua_ls"],
           settings = {
             Lua = {
               hint = { enable = true, },
@@ -276,7 +276,7 @@ return {
             'typescript',
             'typescriptreact',
           },
-          root_markers = rmark.individual["ts_ls"],
+          root_markers = rm_models.individual["ts_ls"],
           init_options = {
             tsserver = {
               -- workspace に typescript が無いプロジェクト用のフォールバック。
@@ -375,8 +375,9 @@ return {
     opts = {}, -- for default options, refer to the configuration section for custom setup.
     cmd = "Trouble",
     keys = {
-      { "<leader>x", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>",           desc = "Buffer Diagnostics (Trouble)", },
-      { "<leader>X", "<cmd>Trouble diagnostics toggle<cr>",                        desc = "Diagnostics (Trouble)", },
+      { "<leader>x", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>",            desc = "Buffer Diagnostics (Trouble)", },
+      { "<leader>X", "<cmd>Trouble diagnostics toggle<cr>",                         desc = "Diagnostics (Trouble)", },
+      { "<leader>S", "<cmd>Trouble symbols toggle<cr>",                             desc = "Symbols (Trouble)", },
       --{ "<leader>cs", "<cmd>Trouble symbols toggle focus=false<cr>",                desc = "Symbols (Trouble)", },
       --{ "<leader>cl", "<cmd>Trouble lsp toggle focus=false win.position=right<cr>", desc = "LSP Definitions / references / ... (Trouble)", },
       --{ "<leader>xL", "<cmd>Trouble loclist toggle<cr>",                            desc = "Location List (Trouble)", },
@@ -408,7 +409,25 @@ return {
       "neovim/nvim-lspconfig",
     },
     lazy = true,
-    ft = { "blade" },
+    ft = {
+      -- web
+      "html",
+
+      --  template
+      --    php / laravel
+      "blade",
+      --    react
+      "JavaScriptReact",
+      "TypeScriptReact",
+      --    c#
+      "cshtml",
+      "razor",
+      "aspx",
+
+      -- doc
+      --    markdown
+      "markdown",
+    },
     config = function()
       local otter = require("otter")
       otter.setup({

@@ -85,6 +85,32 @@ return {
       --})
     end,
   },
+  {
+    lazy = true,
+    'obsidian-nvim/obsidian.nvim',
+    cmd = {
+      "Obsidian",
+      "Obsidian new",
+      "Obsidian open",
+      "Obsidian help",
+      "Obsidian check",
+      "Obsidian dailies",
+      "Obsidian today",
+      "Obsidian new_from_template",
+      "Obsidian quick_switch",
+      "Obsidian rebuild_cache",
+      "Obsidian search",
+      "Obsidian sync",
+
+      "Obsidian backlink",
+      "Obsidian follow_link",
+      "Obsidian toc",
+      "Obsidian footnotes",
+      "Obsidian template",
+      "Obsidian links",
+      "Obsidian rename",
+    },
+  }
   --{
   --  lazy = true, --Should work when lazy loaded, not tested
   --  "Al0den/notion.nvim",

@@ -2,7 +2,7 @@
 -- TELESCOPE UTILS
 -- ---------------------------------------------------------------------------
 
-local rmark = require("plugins.rc.config.root_markers")
+local rmark = require("const.root_markers")
 
 local myutils = require("utils")
 
@@ -62,7 +62,7 @@ function M.CallBuiltinFindFiles(opts)
   opts = opts or M.GetDefaultOpts()
 
   -- get project root dir / プロジェクトルートを取得する
-  local root_markers = rmark:get_root_markers_or_default()
+  local root_markers = rmark:get_project_root_or_default()
   opts.cwd = root_markers
 
   M.GetBuiltin().find_files(opts)
@@ -76,7 +76,7 @@ function M.CallBuiltinLiveGrep(opts)
   opts = opts or M.GetDefaultOpts()
 
   -- get project root dir / プロジェクトルートを取得する
-  local root_markers = rmark:get_root_markers_or_default()
+  local root_markers = rmark:get_project_root_or_default()
   opts.cwd = root_markers
 
   M.GetBuiltin().live_grep(opts)

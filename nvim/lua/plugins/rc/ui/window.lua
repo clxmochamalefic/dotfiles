@@ -51,6 +51,18 @@ return {
     config = function(_, opts)
       require 'window-picker'.setup(opts)
       vim.api.nvim_create_user_command( "NvimWindowPicker", wp, {})
+
+      local augroup = vim.api.nvim_create_augroup('NeoTreePopup', { clear = true })
+      vim.api.nvim_create_autocmd("FileType", {
+        group = augroup,
+        pattern = {
+          "neo-tree-popup",
+        },
+        callback = function ()
+          -- `f` を押した時に出る検索ウィンドウ終了 (ft: 'neo-tree-popup' / bt: 'prompt')
+          keymap.set("i", "<ESC>", "<Cmd>quit<CR>", { noremap = true, silent = true, buffer = true })
+        end
+      })
     end,
   },
   --{
