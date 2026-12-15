@@ -1,6 +1,4 @@
-# oh-my-posh preferences
 $pwshconfPath = [System.Environment]::GetEnvironmentVariable('PWSHCONF', 'USER')
-oh-my-posh init pwsh --config "$env:PWSHCONF\mytheme.omp.yaml" | Invoke-Expression
 
 # profile preferences
 $profilePath = "${HOME}\Documents\PowerShell"

@@ -11,6 +11,15 @@ $profilePath = "$Home\Documents\PowerShell"
 $startupPath = "$HOME\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup"
 #   reposのパス
 $repositoryPath = "${HOME}\repos"
+
+#   `.cache` のディレクトリパス
+$dotcachePath = Join-Path $HOME ".cache"
+if ([System.IO.Directory]::Exists($dotcachePath) -eq $false)
+{
+  # ない場合は作る
+  New-Item $dotcachePath -ItemType Directory
+}
+
 #   dotfilesのディレクトリパス
 $dotfilesPath = "${repositoryPath}\dotfiles"
 if ([System.IO.Directory]::Exists($dotfilesPath) -eq $false)
@@ -34,14 +43,19 @@ $wslgconfigPath = "$Home\.wslgconfig"
 #   wsl g の設定のバックアップファイルパス
 $wslgconfigOldPath = "$Home\.wslgconfig.${now}.old"
 
+#   oh-my-poshのファイルパス
+$omprcFileName  = ".omprc.ps1"
+$omprcPath      = Join-Path $env:USERPROFILE $omprcFileName
+
+
 #   powershellの環境変数などを配置するファイル
 #           (git非管理/Microsoft.PowerShell_profile.ps1を汚したくないので作成)
 $pwshrcPath = "${HOME}/.pwshrc.ps1"
 
-
-$currentEnvStartup = [Environment]::GetEnvironmentVariable('Startup', 'USER')
+$currentEnvStartup  = [Environment]::GetEnvironmentVariable('Startup', 'USER')
 $currentEnvDotfiles = [Environment]::GetEnvironmentVariable('DOTFILES', 'USER')
 $currentEnvPwshconf = [Environment]::GetEnvironmentVariable('PWSHCONF', 'USER')
+$currentOmprcPath   = [Environment]::GetEnvironmentVariable('OMPRC', 'USER')
 
 Write-Output ""
 Write-Output "### initialize windows environment preference ###"
@@ -73,6 +87,12 @@ Write-Output "         after: ${dotfilesPath}"
 Write-Output "     3. PWSHCONF"
 Write-Output "        before: ${currentEnvPwshconf}"
 Write-Output "         after: ${pwshPreferencePath}"
+Write-Output "     3. PWSHCONF"
+Write-Output "        before: ${currentEnvPwshconf}"
+Write-Output "         after: ${pwshPreferencePath}"
+Write-Output "     4. OMPRC"
+Write-Output "        before: ${$currentOmprcPath}"
+Write-Output "         after: ${omprcPath}"
 Write-Output ""
 Write-Output "----------"
 
@@ -177,6 +197,24 @@ Write-Output 'ADD environment variable'
 [Environment]::SetEnvironmentVariable('Startup', $startupPath, 'USER')
 [Environment]::SetEnvironmentVariable('DOTFILES', $dotfilesPath, 'USER')
 [Environment]::SetEnvironmentVariable('PWSHCONF', $pwshPreferencePath, 'USER')
+
+
+# oh-my-posh preferences
+#   make backup
+if ([System.IO.Directory]::Exists($omprcPath) -eq $true)
+{
+    $omprcOldPath = "${dotcachePath}.${omprcFileName}.${now}.old"
+    Copy-Item $omprcPath $omprcOldPath
+}
+
+#   make environment
+[Environment]::SetEnvironmentVariable('OMPRC', $omprcPath, 'USER')
+oh-my-posh init pwsh --config "$env:PWSHCONF\mytheme.omp.yaml" --print > $omprcPath
+
+#   make reference to `.pwshrc.ps1`
+Add-Content -Path $pwshrcPath -Value ""
+Add-Content -Path $pwshrcPath -Value "# load: ~/.omprc.ps1"
+Add-Content -Path $pwshrcPath -Value '. $env:omprc'
 
 # install posh-git (show git branch on prompt)
 Write-Output ""
