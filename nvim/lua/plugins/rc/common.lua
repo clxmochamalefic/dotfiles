@@ -25,6 +25,15 @@ return {
       myDenops.build()
       myDenops.update()
     end,
+    init = function()
+      -- vim.cmd([[!echo $DENO_RUNTIME_PATH]])
+      local deno_runtime_path = os.getenv("DENO_RUNTIME_PATH")
+      if deno_runtime_path == nil then
+        vim.notify("DENO_RUNTIME_PATH is not set. Please set it to the path of your Deno runtime.", vim.log.levels.WARN)
+      end
+
+      vim.g["denops#deno"] = os.getenv("DENO_RUNTIME_PATH")
+    end,
     config = function()
       myDenops.setup()
       myDenops.configure()

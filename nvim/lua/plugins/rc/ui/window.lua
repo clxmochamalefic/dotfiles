@@ -60,7 +60,8 @@ return {
         },
         callback = function ()
           -- `f` を押した時に出る検索ウィンドウ終了 (ft: 'neo-tree-popup' / bt: 'prompt')
-          keymap.set("i", "<ESC>", "<Cmd>quit<CR>", { noremap = true, silent = true, buffer = true })
+          vim.keymap.set("i", "<ESC>", "<Cmd>quit<CR>", { noremap = true, silent = true, buffer = true })
+          vim.keymap.set("n", "q", "<Cmd>quit<CR>",     { noremap = true, silent = true, buffer = true })
         end
       })
     end,
