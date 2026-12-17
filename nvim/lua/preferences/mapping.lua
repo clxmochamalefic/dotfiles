@@ -137,18 +137,23 @@ mapping.setup = function()
     end,
   })
 
-  --  Help画面でのqだけでのヘルプ終了
-  -- local help_augroup = api.nvim_create_augroup('QuitHelp', { clear = true })
-  -- api.nvim_create_autocmd("FileType", {
-  --   group = help_augroup,
-  --   pattern = {
-  --     "help",
-  --   },
-  --   callback = function()
-  --     -- do something
-  --     keymap.set("n", "q", fn.execute("quit"), { noremap = true, silent = true, buffer = true })
-  --   end
-  -- })
+  local do_quit = function ()
+    vim.fn.execute("quit")
+  end
+
+  --  qだけでのバッファ終了
+  local help_augroup = api.nvim_create_augroup('MapQuit', { clear = true })
+  api.nvim_create_autocmd("FileType", {
+    group = help_augroup,
+    pattern = {
+      "qf",       -- quickfix
+      "help",     -- help
+    },
+    callback = function()
+      -- quit
+      vim.keymap.set("n", "q", do_quit, { noremap = true, silent = true, buffer = true })
+    end
+  })
 
   --  閉じかっこの自動入力
   -- inoremap {<Enter> {}<Left><CR><BS><ESC><S-o>
