@@ -5,9 +5,12 @@
 local rmark = require("const.root_markers")
 
 local myutils = require("utils")
+local fsutil = require("utils.fs")
+local tutil = require("utils.table")
 
 local M = {
   builtin = nil,
+  opts_table = {},
 }
 
 --
@@ -44,84 +47,50 @@ function M.GetBuiltin()
 end
 
 --
--- telescope builtin 向けのデフォルト設定
---
-function M.GetDefaultOpts()
-  return {
-    search_dirs = { myutils.fs.get_project_root_current_buf() },
-  }
-end
-
-
---
 -- telescope.nvim ビルトインの `find_files` をコールする
 --
--- @param opts options: default => GetDefaultOpts()
---
-function M.CallBuiltinFindFiles(opts)
-  opts = opts or M.GetDefaultOpts()
-
-  -- get project root dir / プロジェクトルートを取得する
-  local root_markers = rmark:get_project_root_or_default()
-  opts.cwd = root_markers
-
-  M.GetBuiltin().find_files(opts)
+function M.CallBuiltinFindFiles()
+  M.GetBuiltin().find_files()
 end
 --
 -- telescope.nvim ビルトインの `live_grep` をコールする
 --
--- @param opts options: default => default_opts
---
-function M.CallBuiltinLiveGrep(opts)
-  opts = opts or M.GetDefaultOpts()
-
-  -- get project root dir / プロジェクトルートを取得する
-  local root_markers = rmark:get_project_root_or_default()
-  opts.cwd = root_markers
-
-  M.GetBuiltin().live_grep(opts)
+function M.CallBuiltinLiveGrep()
+  M.GetBuiltin().live_grep()
 end
 --
 -- telescope.nvim 拡張の `live_grep_args` をコールする
 --
--- @param opts options: default => GetDefaultOpts()
---
-function M.CallBuiltinLiveGrepArgs(opts)
-  opts = opts or M.GetDefaultOpts()
-  require("telescope").extensions.live_grep_args.live_grep_args(opts)
+function M.CallBuiltinLiveGrepArgs()
+  require("telescope").extensions.live_grep_args.live_grep_args()
 end
 
 --
 -- telescope.nvim ビルトインの `buffer` をコールする
 -- bufferの一覧をfzfする
 --
--- @param opts options: default => default_opts
---
-function M.CallBuiltinBuffer(opts)
-  opts = opts or {}
-  M.GetBuiltin().buffers(opts)
+function M.CallBuiltinBuffer()
+  M.GetBuiltin().buffers()
 end
 
 --
 -- telescope.nvim 拡張の `help_tags` をコールする
 -- vimヘルプをfzfする
 --
--- @param opts options: default => default_opts
---
-function M.CallBuiltinHelpTags(opts)
-  opts = opts or {}
-  M.GetBuiltin().help_tags(opts)
+function M.CallBuiltinHelpTags()
+  M.GetBuiltin().help_tags()
 end
 
 --
 -- telescope.nvim 拡張の `frecency` をコールする
 -- 開いた際のバッファのファイルが管理されている `.git` フォルダの位置を親フォルダとしてfzfする
 --
--- @param opts options: default => default_opts
---
 function M.CallFrecencyCurrentDir()
-  local project_root = myutils.fs.get_project_root_current_buf()
-  vim.cmd("Telescope frecency workspace=" .. project_root .. "<CR>")
+  local e = fsutil.fileExt()
+  local root_markers = rmark:generate_root_markers_by_ext(e)
+  local pj_root = rmark:get_project_root_or_default(root_markers)
+
+  vim.cmd("Telescope frecency workspace=" .. pj_root .. "<CR>")
 end
 
 
@@ -129,11 +98,8 @@ end
 -- telescope.nvim ビルトインの `resume` をコールする
 -- `Telescope resume`
 --
--- @param opts options: default => default_opts
---
-function M.CallBuiltinResume(opts)
-  opts = opts or {}
-  M.GetBuiltin().resume(opts)
+function M.CallBuiltinResume()
+  M.GetBuiltin().resume()
   vim.schedule(function()
     vim.cmd("stopinsert")
   end)

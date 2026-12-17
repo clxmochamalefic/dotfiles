@@ -19,6 +19,18 @@ return {
     config = function(_, opts)
       vim.notify = require("notify")
       vim.notify.setup(opts)
+
+      local augroup = vim.api.nvim_create_augroup('VimNotify', { clear = true })
+      vim.api.nvim_create_autocmd("FileType", {
+        group = augroup,
+        pattern = {
+          "notify",
+        },
+        callback = function ()
+          -- 通知ウィンドウ終了
+          vim.keymap.set("n", "q", "<Cmd>quit<CR>",     { noremap = true, silent = true, buffer = true })
+        end
+      })
     end,
   },
 }

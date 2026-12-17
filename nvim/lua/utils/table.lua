@@ -85,6 +85,42 @@ local function flatten(t, result)
   return result
 end
 
+
+
+---
+--- 配列をディープコピーする
+---
+--- @param orig table 挿入先のテーブル
+--- @param result table|nil 挿入する条件を判定する関数
+---
+--- @return table 変換後の一次元配列テーブル
+---
+local function deepcopy(orig, seen)
+  seen = seen or {}
+
+  if type(orig) ~= "table" then
+    return orig
+  end
+
+  if seen[orig] then
+    return seen[orig]
+  end
+
+  local copy = {}
+  seen[orig] = copy
+
+  for k, v in next, orig, nil do
+    copy[deepcopy(k, seen)] = deepcopy(v, seen)
+  end
+
+  local mt = getmetatable(orig)
+  if mt then
+    setmetatable(copy, deepcopy(mt, seen))
+  end
+
+  return copy
+end
+
 local M = {
   is_key_exists   = is_key_exists,
   is_value_exists = is_value_exists,
@@ -92,6 +128,10 @@ local M = {
   is_exists_value = is_value_exists,
   insert_when     = insert_when,
   flatten         = flatten,
+
+  copy_deep       = deepcopy,
+  deep_copy       = deepcopy,
+  deepcopy        = deepcopy,
 }
 
 return M
