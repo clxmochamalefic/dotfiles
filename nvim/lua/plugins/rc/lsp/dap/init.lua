@@ -4,13 +4,12 @@
 
 local basepath = 'plugins.rc.lsp.dap.'
 
-local mydap = require(basepath .. "config")
 local depends = require(basepath .. "depends")
 
 -- https://zenn.dev/kawarimidoll/articles/36b1cc92d00453
 --local function dap_start(opts)
 --  local args = opts.fargs[1]:split(" ")
---  mydap.start({
+--  dap_config.start({
 --    lang = args[1],
 --    host = args[2],
 --    port = args[3],
@@ -27,14 +26,6 @@ local function dap_start()
   --})
 end
 
-local complete_list = mydap.lang
-
-local dap_start_complete = {
-  nargs = 1,
-  complete = function(_, _, _)
-    return complete_list
-  end,
-}
 
 local cmd_bp_with_cond = '<Cmd>lua require("dap").set_breakpoint(nil, nil, vim.fn.input("Breakpoint condition: "))<CR>'
 local cmd_bp_with_log_point_mess =
@@ -132,14 +123,25 @@ return {
       --vim.api.nvim_set_keymap("n", "<leader>d", ':lua require("dapui").toggle()<CR>', {})
       --vim.api.nvim_set_keymap("n", "<leader>.", ':lua require("dapui").eval()<CR>', {})
 
+      local dap_config = require(basepath .. "config")
       local dap = require("dap")
-      --mydap.setup(dap)
+
+      --dap_config.setup(dap)
       --vim.keymap.set("n", "<F9>", dap.toggle_breakpoint, { noremap = true })
       --
       -- ここにデバッガの設定
-      dap.adapters = mydap.adapter_list
-      dap.configurations = mydap.ft_config_list
+      dap.adapters = dap_config.adapter_list
+      dap.configurations = dap_config.ft_config_list
 
+
+      local complete_list = dap_config.lang
+
+      local dap_start_complete = {
+        nargs = 1,
+        complete = function(_, _, _)
+          return complete_list
+        end,
+      }
       -- https://zenn.dev/kawarimidoll/articles/36b1cc92d00453
       vim.api.nvim_create_user_command("DapStart", dap_start, dap_start_complete)
 
