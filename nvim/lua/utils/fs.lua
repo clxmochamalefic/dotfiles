@@ -35,10 +35,10 @@ function M.replace_path_separator(path, sep)
 end
 
 function M.fileName()
-  return M.replace_path_separator(vim.fn.expand('%'))
+  return M.replace_path_separator(vim.fn.expand('%:t'))
 end
 function M.fileNameWithoutExt()
-  return M.replace_path_separator(vim.fn.expand('%:r'))
+  return M.replace_path_separator(vim.fn.expand('%:t:r'))
 end
 function M.fileExt()
   return M.replace_path_separator(vim.fn.expand('%:e'))

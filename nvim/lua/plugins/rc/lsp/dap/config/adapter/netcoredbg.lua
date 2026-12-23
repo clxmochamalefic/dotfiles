@@ -9,16 +9,26 @@ local adaptutil = require('plugins.rc.lsp.dap.config.adapter._utils')
 --- 自前実装のneovimのユーティリティのうち、OS環境のもの
 local envutil = require('utils.env')
 
-local dap_name = 'netcoredbg'
+local dap_name = 'coreclr'
+local dap_executable_name = 'netcoredbg'
 -- Mason v2.0 or higher required
 -- https://zenn.dev/ousttrue/articles/164f94e5b4fd08
-local executable_path = vim.fn.exepath(dap_name)
+--local executable_path = vim.fn.exepath(dap_executable_name)
 
+local executable_path = vim.fs.joinpath(
+  vim.fn.stdpath('data'),
+  'mason',
+  'packages',
+  'netcoredbg',
+  'netcoredbg',
+  'netcoredbg.exe'
+)
 local config = {
   {
     name = 'Launch - netcoredbg',
 
     -- dap.adapters に登録するアダプタ名
+    --type = 'coreclr',
     type = dap_name,
 
     -- デバッグ対象のDLLを起動する
@@ -39,7 +49,7 @@ local config = {
     cwd = '${workspaceFolder}',
 
     -- エントリーポイントで停止しない
-    stopAtEntry = false,
+    stopAtEntry = true,
   }
 }
 

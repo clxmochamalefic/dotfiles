@@ -42,7 +42,6 @@ return {
   {
     'FabijanZulj/blame.nvim',
     lazy = true,
-    event = { "FileReadPost" },
     cmd = {
       'BlameToggle',
       "BlameToggleVirtual",
@@ -64,8 +63,9 @@ return {
         close = { '<Esc>', 'q' },
       },
     },
-    init = function()
-      vim.api.nvim_create_user_command("BlameToggleVirtual", '<cmd>BlameToggle window<CR>', {})
+    config = function(_, opts)
+      require('blame').setup(opts)
+      vim.api.nvim_create_user_command("BlameToggleVirtual", '<cmd>BlameToggle virtual<CR>', {})
     end,
   },
   {

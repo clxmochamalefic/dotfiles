@@ -11,7 +11,7 @@ end
 
 local execCommand = function(v)
   local cmdstr = [[let @+ = ']] .. v .. [[']]
-  vim.print(cmdstr)
+  --vim.print(cmdstr)
   vim.cmd(cmdstr)
 end
 
@@ -43,34 +43,64 @@ local function clipDirPath()
 end
 
 
-local function clipRelDirPath()
-  local v = fsutil.dirPath()
-  local e = fsutil.fileExt()
+local function _replaceStrict(v, e)
   local root_markers = rmark:generate_root_markers_by_ext(e)
   local pj_root = rmark:get_project_root_or_default(root_markers)
 
-  local s = string.gsub(v, pj_root, "")
+  --local s = string.gsub(v, pj_root, "")
+  local escaped_root = pj_root:gsub("([^%w])", "%%%1")
+  local s = v:gsub("^" .. escaped_root, "")
 
-  vim.print("===== preferences.command.yank.clipRelDirPath() ===== ")
-  vim.print('root_markers: ' .. vim.inspect(root_markers))
-  vim.print('     pj_root: ' .. pj_root)
-  vim.print('           v: ' .. v)
-  vim.print('           s: ' .. s)
+  ---- for debug
+  --local result, count = string.gsub(v, pj_root, "")
+
+  --vim.print("gsub count: " .. count)
+  --vim.print("gsub result: " .. result)
+  --vim.print("root length: " .. #pj_root)
+
+  --vim.print("===== preferences.command.yank.clipRelDirPath() ===== ")
+  --vim.print('root_markers: ' .. vim.inspect(root_markers))
+  --vim.print('     pj_root: ' .. pj_root)
+  --vim.print('           v: ' .. v)
+  --vim.print('           s: ' .. s)
+  --vim.print(vim.inspect(v))
+  --vim.print(vim.inspect(pj_root))
+  --vim.print(string.find(v, pj_root, 1, true))
+
+  return s
+end
+
+local function _replaceFuzzy(v, e)
+  local root_markers = rmark:generate_root_markers_by_ext(e)
+  local pj_root = rmark:get_project_root_or_default(root_markers)
+
+  local prefix = v:sub(1, #pj_root + 1)
+  local expected = pj_root .. "/"
+
+  if prefix == expected then
+    return v:sub(#pj_root + 1)
+  end
+
+  if v == pj_root then
+    return ""
+  end
+
+  -- うまくいかない時はstrictモードで置換した文字列を返す
+  vim.notify("WARN!!: Failed fuzzy matching, use strict", vim.log.levels.WARN)
+  return _replaceStrict(v, e)
+end
+
+local function clipRelDirPath()
+  local v = fsutil.dirPath()
+  local e = fsutil.fileExt()
+  local s = _replaceFuzzy(v, e)
   execClipCopy(s, "relative dir path")
 end
 
 local function clipRelFilePath()
-  local v = fsutil.dirPath()
+  local v = fsutil.filePath()
   local e = fsutil.fileExt()
-  local root_markers = rmark:generate_root_markers_by_ext(e)
-  local pj_root = rmark:get_project_root_or_default(root_markers)
-
-  local s = string.gsub(v, pj_root, "")
-  vim.print("===== preferences.command.yank.clipRelFilePath() ===== ")
-  vim.print('root_markers: ' .. vim.inspect(root_markers))
-  vim.print('     pj_root: ' .. pj_root)
-  vim.print('           v: ' .. v)
-  vim.print('           s: ' .. s)
+  local s = _replaceFuzzy(v, e)
   execClipCopy(s, "relative file path")
 end
 

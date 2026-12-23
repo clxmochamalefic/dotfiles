@@ -12,15 +12,10 @@ local models = require("const.root_markers.models")
 --- > 現在 neovim が参照しているカレントディレクトリを返す
 --- @param rm_config? string|string[] root markers
 --- @return string|string[]
-local function get_project_root_or_default(rm_config)
+local function _get_project_root_or_default(rm_config)
   local cwd = vim.fn.getcwd()
   local fs_root = vim.fs.root(0, rm_config)
   local root_markers = fs_root or cwd
-  vim.print("===== const.root_markers.functions.get_project_root_or_default() ===== ")
-  vim.print("   rm_config: " .. vim.inspect(rm_config))
-  vim.print("         cwd: " .. cwd)
-  vim.print("     fs_root: " .. vim.inspect(fs_root))
-  vim.print("root_markers: " .. vim.inspect(root_markers))
   return root_markers
 end
 
@@ -29,7 +24,7 @@ end
 ---
 --- @param extstr string extension string
 --- @return string[]
-local function generate_root_markers_by_ext(extstr)
+local function _generate_root_markers_by_ext(extstr)
   local general_root_markers = models.individual["*"]
   local ext_mapped = models.ext_mapped[extstr]
 
@@ -41,8 +36,8 @@ local function generate_root_markers_by_ext(extstr)
 end
 
 local M = {
-  get_project_root_or_default = get_project_root_or_default,
-  generate_root_markers_by_ext = generate_root_markers_by_ext,
+  get_project_root_or_default = _get_project_root_or_default,
+  generate_root_markers_by_ext = _generate_root_markers_by_ext,
 }
 
 return M

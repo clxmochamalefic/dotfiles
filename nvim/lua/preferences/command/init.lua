@@ -14,6 +14,7 @@ local M = {
     require("preferences.command.showLsp"),
     require("preferences.command.showMap"),
     require("preferences.command.yank"),
+    require("preferences.command.search"),
     require("preferences.command.parser.jq"),
   },
 }
