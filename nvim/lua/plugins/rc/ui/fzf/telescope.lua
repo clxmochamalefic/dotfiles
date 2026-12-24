@@ -148,7 +148,9 @@ return {
       -- buffer
       { "zz",         tu.CallBuiltinBuffer,    { mode = "n", desc = "Telescope: buffers" } },
       -- find file
-      { "<leader>f",  tu.CallBuiltinFindFiles, { mode = "n", desc = "Telescope: Find files" } },
+      { "<leader>f",  tu.CallBuiltinFindFiles, { mode = "n", desc = "Telescope: Find files (from current buffer path)" } },
+      -- find file from project root
+      { "<leader>F",  tu.CallBuiltinFindFilesFromProjectRoot, { mode = "n", desc = "Telescope: Find files (from project root)" } },
       -- find help
       { "<F1>",       tu.CallBuiltinHelpTags,  { mode = "n", desc = "Telescope: help tags" } },
 

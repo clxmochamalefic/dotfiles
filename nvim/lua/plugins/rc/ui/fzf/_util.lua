@@ -50,8 +50,20 @@ end
 -- telescope.nvim ビルトインの `find_files` をコールする
 --
 function M.CallBuiltinFindFiles()
-  M.GetBuiltin().find_files()
+  M.GetBuiltin().find_files({ cwd = vim.fn.expand('%:p:h') })
 end
+
+--
+-- telescope.nvim ビルトインの `find_files` をコールする
+--
+function M.CallBuiltinFindFilesFromProjectRoot()
+  local e = fsutil.fileExt()
+  local root_markers = rmark:generate_root_markers_by_ext(e)
+  local pj_root = rmark:get_project_root_or_default(root_markers)
+
+  M.GetBuiltin().find_files({ cwd = pj_root or vim.fn.expand('%:p:h') })
+end
+
 --
 -- telescope.nvim ビルトインの `live_grep` をコールする
 --

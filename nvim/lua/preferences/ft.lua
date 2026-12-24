@@ -49,22 +49,25 @@ ft.tabstop = function()
 end
 
 ft.filetype = function()
-  local augroup = vim.api.nvim_create_augroup('CmakePreference', { clear = true })
-  vim.api.nvim_create_autocmd({ 'BufNewFile', 'BufRead' }, {
-    group = augroup,
-    pattern = {
-      "*CMakeLists.txt",
-    },
-    callback = function ()
-      -- do something
-      vim.opt.ft = "cmake"
-    end
-  })
-
+  --local ag_json_ft_pref = vim.api.nvim_create_augroup('JsonFtPreference', { clear = true })
+  --vim.api.nvim_create_autocmd('FileType', {
+  --  group = ag_json_ft_pref,
+  --  pattern = {
+  --    "json",
+  --    "jsonc",
+  --  },
+  --  callback = function ()
+  --    vim.api.nvim_create_user_command("JqFullPath", "!j+ '%:p'", {})
+  --    vim.api.nvim_create_user_command("JqRelative", "!j+ '.'", {})
+  --  end
+  --})
 
   vim.filetype.add({
     pattern = {
+      -- php
       [".*%.blade%.php"] = "blade",
+      -- cmake
+      [".*CMakeLists%.txt"] = "cmake",
     },
   })
 end
